@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wellphone"
+version = "0.1.0"
+description = "Display-isolated Android phone agent using Open-AutoGLM as planner."
+requires-python = ">=3.10"
+dependencies = [
+  "Pillow>=12.0.0",
+  "openai>=2.9.0",
+]
+
+[project.scripts]
+wellphone = "wellphone.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

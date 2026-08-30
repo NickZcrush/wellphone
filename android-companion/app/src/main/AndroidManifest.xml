@@ -1,0 +1,62 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.wellphone.companion">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CommandActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:finishOnTaskLaunch="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.Wellphone.Transparent">
+            <intent-filter>
+                <action android:name="dev.wellphone.companion.PING" />
+                <action android:name="dev.wellphone.companion.DUMP_WINDOWS" />
+                <action android:name="dev.wellphone.companion.PROBE_EDITABLE" />
+                <action android:name="dev.wellphone.companion.SET_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".CommandReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="dev.wellphone.companion.PING" />
+                <action android:name="dev.wellphone.companion.DUMP_WINDOWS" />
+                <action android:name="dev.wellphone.companion.PROBE_EDITABLE" />
+                <action android:name="dev.wellphone.companion.SET_TEXT" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".WellphoneAccessibilityService"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/wellphone_accessibility_service" />
+        </service>
+    </application>
+</manifest>

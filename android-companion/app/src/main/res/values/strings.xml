@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Wellphone Companion</string>
+    <string name="accessibility_service_description">Allows Wellphone to set text inside the agent virtual display without opening the phone keyboard.</string>
+</resources>

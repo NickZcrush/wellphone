@@ -1,0 +1,17 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "dev.wellphone.companion"
+    compileSdk 37
+    buildToolsVersion "36.0.0"
+
+    defaultConfig {
+        applicationId "dev.wellphone.companion"
+        minSdk 30
+        targetSdk 37
+        versionCode 1
+        versionName "0.1.0"
+    }
+}
